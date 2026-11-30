@@ -1,0 +1,67 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI',system-ui,sans-serif">
+  <rect width="1200" height="675" fill="#2B1D0E"/>
+  <radialGradient id="tg1" cx="0.85" cy="0.12" r="0.7">
+    <stop offset="0" stop-color="#E59820" stop-opacity="0.38"/>
+    <stop offset="1" stop-color="#E59820" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="tg2" cx="0.08" cy="0.9" r="0.75">
+    <stop offset="0" stop-color="#0D9488" stop-opacity="0.18"/>
+    <stop offset="1" stop-color="#0D9488" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1200" height="675" fill="url(#tg1)"/>
+  <rect width="1200" height="675" fill="url(#tg2)"/>
+
+  <g opacity="0.97">
+    <!-- TILE 1: stacked TCO bars, 3 suppliers -->
+    <rect x="90" y="70" width="560" height="460" rx="14" fill="#3A2914" stroke="#5c4320" stroke-width="1.5"/>
+    <rect x="114" y="94" width="190" height="12" rx="5" fill="#6b4f26"/>
+    <line x1="150" y1="480" x2="620" y2="480" stroke="#6b4f26" stroke-width="2"/>
+    <!-- Supplier A: lowest price, big hidden cost -->
+    <rect x="190" y="230" width="100" height="250" rx="4" fill="#94A3B8"/>
+    <rect x="190" y="196" width="100" height="34" fill="#B91C1C"/>
+    <rect x="190" y="168" width="100" height="28" fill="#E59820"/>
+    <rect x="190" y="150" width="100" height="18" fill="#0D9488"/>
+    <!-- Supplier B: lowest TCO -->
+    <rect x="335" y="215" width="100" height="265" rx="4" fill="#94A3B8"/>
+    <rect x="335" y="202" width="100" height="13" fill="#B91C1C"/>
+    <rect x="335" y="192" width="100" height="10" fill="#E59820"/>
+    <rect x="335" y="184" width="100" height="8" fill="#0D9488"/>
+    <rect x="330" y="176" width="110" height="309" rx="6" fill="none" stroke="#FCD34D" stroke-width="3"/>
+    <!-- Supplier C -->
+    <rect x="480" y="180" width="100" height="300" rx="4" fill="#94A3B8"/>
+    <rect x="480" y="172" width="100" height="8" fill="#E59820"/>
+    <rect x="480" y="166" width="100" height="6" fill="#0D9488"/>
+    <text x="240" y="508" text-anchor="middle" font-size="18" font-weight="700" fill="#E7D3B0">A</text>
+    <text x="385" y="508" text-anchor="middle" font-size="18" font-weight="700" fill="#FCD34D">B</text>
+    <text x="530" y="508" text-anchor="middle" font-size="18" font-weight="700" fill="#E7D3B0">C</text>
+
+    <!-- TILE 2: KPI cards -->
+    <rect x="670" y="70" width="440" height="225" rx="14" fill="#3A2914" stroke="#5c4320" stroke-width="1.5"/>
+    <rect x="694" y="96" width="190" height="80" rx="10" fill="#4a3519"/>
+    <rect x="714" y="114" width="96" height="24" rx="5" fill="#E59820"/>
+    <rect x="714" y="148" width="140" height="9" rx="4" fill="#6b4f26"/>
+    <rect x="898" y="96" width="190" height="80" rx="10" fill="#4a3519"/>
+    <rect x="918" y="114" width="72" height="24" rx="5" fill="#0D9488"/>
+    <rect x="918" y="148" width="140" height="9" rx="4" fill="#6b4f26"/>
+    <rect x="694" y="192" width="394" height="80" rx="10" fill="#4a3519"/>
+    <rect x="714" y="210" width="120" height="22" rx="5" fill="#FCD34D"/>
+    <rect x="714" y="242" width="300" height="9" rx="4" fill="#6b4f26"/>
+
+    <!-- TILE 3: quote table rows -->
+    <rect x="670" y="315" width="440" height="215" rx="14" fill="#3A2914" stroke="#5c4320" stroke-width="1.5"/>
+    <rect x="694" y="339" width="160" height="12" rx="5" fill="#6b4f26"/>
+    <g fill="#4a3519">
+      <rect x="694" y="368" width="392" height="22" rx="4"/>
+      <rect x="694" y="398" width="392" height="22" rx="4"/>
+      <rect x="694" y="428" width="392" height="22" rx="4"/>
+      <rect x="694" y="458" width="392" height="22" rx="4"/>
+    </g>
+    <g fill="#E7D3B0" opacity="0.55">
+      <rect x="706" y="376" width="120" height="7" rx="3"/>
+      <rect x="706" y="406" width="100" height="7" rx="3"/>
+      <rect x="706" y="436" width="130" height="7" rx="3"/>
+      <rect x="706" y="466" width="90" height="7" rx="3"/>
+    </g>
+    <rect x="694" y="490" width="392" height="24" rx="4" fill="#E59820" opacity="0.85"/>
+  </g>
+</svg>

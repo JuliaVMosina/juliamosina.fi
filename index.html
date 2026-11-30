@@ -1633,9 +1633,31 @@
 
       </div><!-- /featured grid -->
 
-      <button class="more-toggle" onclick="toggleMore()">Show more work (5) ↓</button>
+      <button class="more-toggle" onclick="toggleMore()">Show more work (6) ↓</button>
 
       <div class="projects-grid more-grid" id="moreGrid">
+
+      <!-- More · Procurement — quote comparison & TCO -->
+      <a href="#" class="project-card" onclick="openProject('tco'); return false;">
+        <div class="project-bg" style="
+          background:
+            linear-gradient(to top, rgba(43,29,14,0.92) 0%, rgba(43,29,14,0.4) 38%, transparent 65%),
+            url('img/tco-card.svg') center / cover no-repeat,
+            #2B1D0E;
+        "></div>
+        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(43,29,14,0.96) 0%, rgba(43,29,14,0.6) 35%, transparent 62%);">
+          <div class="pc-label">Procurement analytics · Excel</div>
+          <div class="pc-title">Supplier Quote Comparison &amp; TCO</div>
+          <div class="pc-subtitle">Cheapest quote vs lowest total cost — three PCBA suppliers, hidden costs and a dual-sourcing decision</div>
+          <div class="pc-chips">
+            <span class="pc-chip">Excel</span><span class="pc-chip">TCO</span><span class="pc-chip">Sourcing</span><span class="pc-chip">Python</span>
+          </div>
+          <div class="pc-stats">
+            <span>3 suppliers</span><span>·</span><span>8 cost elements</span><span>·</span><span>€134k/yr saved</span>
+          </div>
+          <span class="pc-arrow">↗</span>
+        </div>
+      </a>
 
       <!-- More · Fabric — cloud BI pipeline -->
       <a href="#" class="project-card" onclick="openProject('fabric'); return false;">
@@ -3581,6 +3603,63 @@
           </div>
         </div>`
     },
+    tco: {
+      title: 'Supplier Quote Comparison & TCO',
+      company: 'Procurement case · electronics PCBA sourcing (synthetic, NDA-safe)',
+      period: '2026',
+      tabs: ['Overview', 'Analysis', 'Results'],
+      overview: `
+        <div class="pd-body" style="display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:10px;color:#AEAEAD;background:#F5F5F3;border-radius:4px;padding:6px 10px;">Procurement case · synthetic, illustrative data based on real electronics sourcing · board price excludes the SoC chipset (consigned) · <a href="https://github.com/JuliaVMosina/tco-quote-comparison" target="_blank" style="color:#1A4A9A;">model on GitHub ↗</a></div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:4px;">The question</div>
+            <div style="font-size:14px;color:#1E1E1C;line-height:1.5;">Three suppliers quote the same <strong>main-board PCBA</strong> for a set-top box, 600,000 boards a year. Supplier A has the <strong>lowest piece price</strong>. Is it really the cheapest option?</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">Approach</div>
+            <ul style="font-size:14px;color:#1E1E1C;line-height:1.7;margin:0 0 0 16px;padding:0;">
+              <li>Line-by-line quote comparison against the <strong>BOM</strong></li>
+              <li><strong>Total cost of ownership</strong> per board: price, freight, duty, quality, inventory, late deliveries, tooling, payment terms</li>
+              <li>Supplier data from samples, factory audit and references</li>
+              <li><strong>Sourcing scenarios</strong>: single source vs dual source</li>
+            </ul>
+          </div>
+          <img src="img/tco-summary.png" alt="Summary" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+        </div>`,
+      analysis: `
+        <div class="pd-body" style="display:flex;flex-direction:column;gap:20px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">Quotes &amp; supplier data</div>
+            <img src="img/tco-quotes.png" alt="Quotes" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+            <div style="font-size:13px;color:#1E1E1C;line-height:1.5;margin-top:6px;">A is ~6% cheaper per board, but sample lots showed <strong>6,000 ppm</strong>, expected OTIF is 78% and the lead time is long and unstable.</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">TCO build-up</div>
+            <img src="img/tco-buildup.png" alt="TCO build-up" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+            <div style="font-size:13px;color:#1E1E1C;line-height:1.5;margin-top:6px;">Every element is a live Excel formula. Inventory cost uses safety stock (z × lead-time SD) plus in-transit days; late deliveries are priced with an expedite premium; payment terms reduce the cost.</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">Sourcing scenarios</div>
+            <img src="img/tco-split.png" alt="Sourcing split" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+          </div>
+        </div>`,
+      results: `
+        <div class="pd-kpis">
+          <div class="pd-kpi"><div class="pd-kpi-value">€134k</div><div class="pd-kpi-label">Annual saving: lowest-TCO supplier instead of cheapest quote</div></div>
+          <div class="pd-kpi"><div class="pd-kpi-value">€1.22</div><div class="pd-kpi-label">Hidden cost per board on top of the cheapest price</div></div>
+          <div class="pd-kpi"><div class="pd-kpi-value">70 / 30</div><div class="pd-kpi-label">Dual source for supply security (+1.1% cost)</div></div>
+        </div>
+        <img src="img/tco-hidden-cost.png" alt="Hidden cost per board" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;max-width:520px;border-radius:6px;border:1px solid #E8E8E4;margin:4px 0 10px;">
+        <div class="pd-body">
+          <p><strong>Recommendation:</strong> award ~70% of volume to Supplier B (lowest TCO) and qualify Supplier C (EU, 14-day lead time) for ~30% as a second source. Use A's quote in negotiations with B, and re-quote A only after an audited corrective action plan for quality. A very low price is a reason to check, not a reason to buy.</p>
+        </div>
+        <div class="pd-stack-group" style="margin-top:6px;">
+          <div class="pd-stack-group-label">Stack</div>
+          <div class="pd-stack">
+            <span class="pd-chip">Excel</span><span class="pd-chip">TCO model</span><span class="pd-chip">Scenario analysis</span><span class="pd-chip">Python</span><span class="pd-chip">openpyxl</span><span class="pd-chip">Strategic sourcing</span>
+          </div>
+        </div>`
+    },
     productanalytics: {
       title: 'Product Analytics — Activation & Retention',
       company: 'PLG SaaS product case (n8n-inspired, synthetic)',
@@ -3920,7 +3999,7 @@
     const g = document.getElementById('moreGrid');
     const b = document.querySelector('.more-toggle');
     const open = g.classList.toggle('show');
-    if (b) b.textContent = open ? 'Show less ↑' : 'Show more work (5) ↓';
+    if (b) b.textContent = open ? 'Show less ↑' : 'Show more work (6) ↓';
   }
 
   // Deep-link: open a project (or tab) directly from the URL hash on load
