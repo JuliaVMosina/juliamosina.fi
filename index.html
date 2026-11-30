@@ -775,6 +775,15 @@
       transition: border-color .2s, color .2s;
     }
     .more-toggle:hover { border-color: #1A4A9A; background: #F5F8FD; }
+    .proj-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+    .pf-btn {
+      padding: 7px 15px; border: 1px solid rgba(0,0,0,0.12); border-radius: 999px; background: #fff;
+      font-family: inherit; font-size: 12.5px; font-weight: 600; color: #555; cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .pf-btn:hover { border-color: #1A4A9A; color: #1A4A9A; }
+    .pf-btn.active { background: #1A4A9A; border-color: #1A4A9A; color: #fff; }
+    .pf-count { font-weight: 500; opacity: .6; margin-left: 4px; }
 
     .contact-card {
       background: #fff;
@@ -1544,10 +1553,16 @@
   <!-- RIGHT PANEL -->
   <div class="right-panel">
     <div class="tab-panel active" id="tab-projects">
+      <div class="proj-filter" role="tablist" aria-label="Filter projects">
+        <button class="pf-btn active" data-f="all" onclick="filterProjects('all')">All<span class="pf-count"></span></button>
+        <button class="pf-btn" data-f="procurement" onclick="filterProjects('procurement')">Procurement<span class="pf-count"></span></button>
+        <button class="pf-btn" data-f="analytics" onclick="filterProjects('analytics')">Analytics &amp; BI<span class="pf-count"></span></button>
+        <button class="pf-btn" data-f="engineering" onclick="filterProjects('engineering')">Data engineering<span class="pf-count"></span></button>
+      </div>
       <div class="projects-grid">
 
       <!-- 1. Thesis — dbt pipeline diagram bg + plum gradient -->
-      <a href="#" class="project-card" onclick="openProject('thesis'); return false;">
+      <a href="#" class="project-card" data-cat="analytics engineering" onclick="openProject('thesis'); return false;">
         <div class="project-bg" style="
           background:
             linear-gradient(to top, rgba(40,14,46,0.96) 0%, rgba(40,14,46,0.45) 32%, rgba(40,14,46,0.05) 55%),
@@ -1569,7 +1584,7 @@
       </a>
 
       <!-- 2. KONE — graphic bg (mini-dashboard), gradient, text bottom -->
-      <a href="#" class="project-card" onclick="openProject('kone'); return false;">
+      <a href="#" class="project-card" data-cat="analytics" onclick="openProject('kone'); return false;">
         <div class="project-bg" style="
           background:
             linear-gradient(to top, rgba(7,24,69,0.9) 0%, rgba(7,24,69,0.35) 35%, transparent 60%),
@@ -1591,7 +1606,7 @@
       </a>
 
       <!-- 3. Timebook — dashboard bg + vertical gradient -->
-      <a href="#" class="project-card" onclick="openProject('timebook'); return false;">
+      <a href="#" class="project-card" data-cat="analytics" onclick="openProject('timebook'); return false;">
         <div class="project-bg" style="
           background:
             linear-gradient(to top, rgba(36,16,70,0.9) 0%, rgba(36,16,70,0.35) 35%, transparent 60%),
@@ -1613,7 +1628,7 @@
       </a>
 
       <!-- 4 (featured). Databricks — electricity lakehouse -->
-      <a href="#" class="project-card" onclick="openProject('databricks'); return false;">
+      <a href="#" class="project-card" data-cat="engineering" onclick="openProject('databricks'); return false;">
         <div class="project-bg" style="
           background:
             linear-gradient(to top, rgba(22,32,46,0.92) 0%, rgba(22,32,46,0.4) 38%, transparent 65%),
@@ -1641,7 +1656,7 @@
       <div class="projects-grid more-grid" id="moreGrid">
 
       <!-- More · Procurement — quote comparison & TCO -->
-      <a href="#" class="project-card" onclick="openProject('tco'); return false;">
+      <a href="#" class="project-card" data-cat="procurement" onclick="openProject('tco'); return false;">
         <div class="project-bg" style="
           background:
             linear-gradient(to top, rgba(43,29,14,0.92) 0%, rgba(43,29,14,0.4) 38%, transparent 65%),
@@ -1663,7 +1678,7 @@
       </a>
 
       <!-- More · Fabric — cloud BI pipeline -->
-      <a href="#" class="project-card" onclick="openProject('fabric'); return false;">
+      <a href="#" class="project-card" data-cat="engineering analytics" onclick="openProject('fabric'); return false;">
         <div class="project-bg" style="
           background:
             linear-gradient(to top, rgba(6,40,36,0.92) 0%, rgba(6,40,36,0.4) 38%, transparent 65%),
@@ -1685,7 +1700,7 @@
       </a>
 
       <!-- More · Product analytics — activation & retention -->
-      <a href="#" class="project-card" onclick="openProject('productanalytics'); return false;">
+      <a href="#" class="project-card" data-cat="analytics" onclick="openProject('productanalytics'); return false;">
         <div class="project-bg" style="
           background:
             linear-gradient(to top, rgba(14,59,46,0.92) 0%, rgba(14,59,46,0.4) 38%, transparent 65%),
@@ -1707,7 +1722,7 @@
       </a>
 
       <!-- 6. Aspia — finance & HR exec dashboard -->
-      <a href="#" class="project-card" onclick="openProject('aspia'); return false;">
+      <a href="#" class="project-card" data-cat="analytics" onclick="openProject('aspia'); return false;">
         <div class="project-bg" style="
           background:
             linear-gradient(to top, rgba(27,43,64,0.92) 0%, rgba(27,43,64,0.4) 38%, transparent 65%),
@@ -1729,7 +1744,7 @@
       </a>
 
       <!-- 7. Tableau — Finnish open data dashboards -->
-      <a href="#" class="project-card" onclick="openProject('tableau'); return false;">
+      <a href="#" class="project-card" data-cat="analytics" onclick="openProject('tableau'); return false;">
         <div class="project-bg" style="
           background:
             linear-gradient(to top, rgba(22,52,74,0.92) 0%, rgba(22,52,74,0.4) 38%, transparent 65%),
@@ -1751,7 +1766,7 @@
       </a>
 
       <!-- 8. A/B test — experimentation -->
-      <a href="#" class="project-card" onclick="openProject('ab'); return false;">
+      <a href="#" class="project-card" data-cat="analytics" onclick="openProject('ab'); return false;">
         <div class="project-bg" style="
           background:
             linear-gradient(to top, rgba(30,27,75,0.92) 0%, rgba(30,27,75,0.4) 38%, transparent 65%),
@@ -4067,11 +4082,39 @@
     if (projectData[location.hash.replace('#', '')]) history.replaceState(null, '', location.pathname);
   }
 
+  function filterProjects(f) {
+    const cards = document.querySelectorAll('#tab-projects .project-card');
+    const more = document.getElementById('moreGrid');
+    const toggle = document.querySelector('.more-toggle');
+    document.querySelectorAll('.pf-btn').forEach(b => b.classList.toggle('active', b.dataset.f === f));
+    if (f === 'all') {
+      cards.forEach(c => { c.style.display = ''; });
+      more.classList.remove('show');
+      if (toggle) { toggle.style.display = ''; toggle.textContent = 'Show more work (' + more.querySelectorAll('.project-card').length + ') ↓'; }
+      return;
+    }
+    cards.forEach(c => { c.style.display = (c.dataset.cat || '').split(' ').includes(f) ? '' : 'none'; });
+    more.classList.add('show');
+    if (toggle) toggle.style.display = 'none';
+    const featured = document.querySelector('#tab-projects .projects-grid:not(.more-grid)');
+    const anyFeatured = [...featured.querySelectorAll('.project-card')].some(c => c.style.display !== 'none');
+    more.style.marginTop = anyFeatured ? '' : '0';
+  }
+
+  (function initProjectFilter() {
+    const cards = [...document.querySelectorAll('#tab-projects .project-card')];
+    document.querySelectorAll('.pf-btn').forEach(b => {
+      const f = b.dataset.f;
+      const n = f === 'all' ? cards.length : cards.filter(c => (c.dataset.cat || '').split(' ').includes(f)).length;
+      b.querySelector('.pf-count').textContent = n;
+    });
+  })();
+
   function toggleMore() {
     const g = document.getElementById('moreGrid');
     const b = document.querySelector('.more-toggle');
     const open = g.classList.toggle('show');
-    if (b) b.textContent = open ? 'Show less ↑' : 'Show more work (6) ↓';
+    if (b) b.textContent = open ? 'Show less ↑' : 'Show more work (' + g.querySelectorAll('.project-card').length + ') ↓';
   }
 
   // Deep-link: open a project (or tab) directly from the URL hash on load
