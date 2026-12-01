@@ -1,0 +1,65 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="675" fill="#0E2A2A"/>
+  <radialGradient id="pg1" cx="0.85" cy="0.1" r="0.7">
+    <stop offset="0" stop-color="#14B8A6" stop-opacity="0.3"/>
+    <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="pg2" cx="0.05" cy="0.95" r="0.7">
+    <stop offset="0" stop-color="#E59820" stop-opacity="0.16"/>
+    <stop offset="1" stop-color="#E59820" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1200" height="675" fill="url(#pg1)"/>
+  <rect width="1200" height="675" fill="url(#pg2)"/>
+
+  <g opacity="0.97">
+    <!-- Forecast tile -->
+    <rect x="90" y="60" width="680" height="300" rx="14" fill="#16393A" stroke="#245455" stroke-width="1.5"/>
+    <rect x="114" y="84" width="220" height="11" rx="5" fill="#2E6566"/>
+    <line x1="130" y1="320" x2="740" y2="320" stroke="#2E6566" stroke-width="1.5"/>
+    <line x1="560" y1="110" x2="560" y2="320" stroke="#3F7A7B" stroke-width="1.5" stroke-dasharray="5 6"/>
+    <polyline points="130,262 160,258 190,254 220,256 250,250 280,246 310,236 340,214 370,226 400,236 430,232 460,224 490,214 520,190 550,170"
+              stroke="#14B8A6" stroke-width="4" fill="none" stroke-linejoin="round"/>
+    <polyline points="550,170 580,248 610,240 640,234 670,226 700,200 730,150"
+              stroke="#14B8A6" stroke-width="4" fill="none" stroke-dasharray="10 8" stroke-linejoin="round"/>
+    <polyline points="130,240 160,238 190,236 220,240 250,236 280,238 310,232 340,222 370,250 400,250 430,248 460,246 490,240 520,228 550,220"
+              stroke="#E59820" stroke-width="4" fill="none" stroke-linejoin="round"/>
+    <polyline points="550,220 580,270 610,268 640,268 670,262 700,250 730,240"
+              stroke="#E59820" stroke-width="4" fill="none" stroke-dasharray="10 8" stroke-linejoin="round"/>
+
+    <!-- Purchase plan grid tile -->
+    <rect x="90" y="380" width="680" height="190" rx="14" fill="#16393A" stroke="#245455" stroke-width="1.5"/>
+    <rect x="114" y="402" width="160" height="10" rx="5" fill="#2E6566"/>
+    <g fill="#1F4A4B">
+      <rect x="114" y="428" width="632" height="20" rx="3"/>
+      <rect x="114" y="456" width="632" height="20" rx="3"/>
+      <rect x="114" y="484" width="632" height="20" rx="3"/>
+      <rect x="114" y="512" width="632" height="20" rx="3"/>
+    </g>
+    <g fill="#14B8A6">
+      <rect x="250" y="432" width="36" height="12" rx="3"/><rect x="340" y="432" width="36" height="12" rx="3"/>
+      <rect x="430" y="432" width="36" height="12" rx="3"/><rect x="520" y="432" width="36" height="12" rx="3"/>
+      <rect x="610" y="432" width="36" height="12" rx="3"/>
+      <rect x="295" y="488" width="36" height="12" rx="3"/><rect x="430" y="488" width="36" height="12" rx="3"/>
+      <rect x="565" y="488" width="36" height="12" rx="3"/>
+    </g>
+    <g fill="#7FA9A9">
+      <rect x="205" y="460" width="36" height="12" rx="3"/><rect x="385" y="460" width="36" height="12" rx="3"/>
+      <rect x="565" y="460" width="36" height="12" rx="3"/><rect x="250" y="516" width="36" height="12" rx="3"/>
+      <rect x="475" y="516" width="36" height="12" rx="3"/><rect x="655" y="516" width="36" height="12" rx="3"/>
+    </g>
+    <rect x="160" y="460" width="36" height="12" rx="3" fill="#EF4444"/>
+
+    <!-- Shortage scenario tile -->
+    <rect x="790" y="60" width="320" height="510" rx="14" fill="#16393A" stroke="#245455" stroke-width="1.5"/>
+    <rect x="814" y="84" width="150" height="10" rx="5" fill="#2E6566"/>
+    <rect x="830" y="140" width="56" height="360" rx="6" fill="#EF4444" fill-opacity="0.85"/>
+    <rect x="906" y="476" width="56" height="24" rx="6" fill="#14B8A6"/>
+    <rect x="982" y="240" width="56" height="260" rx="6" fill="#E59820" fill-opacity="0.85"/>
+    <rect x="1058" y="452" width="36" height="48" rx="6" fill="#7FA9A9"/>
+    <line x1="820" y1="500" x2="1100" y2="500" stroke="#2E6566" stroke-width="1.5"/>
+    <rect x="830" y="520" width="56" height="8" rx="4" fill="#2E6566"/>
+    <rect x="906" y="520" width="56" height="8" rx="4" fill="#14B8A6"/>
+    <rect x="982" y="520" width="56" height="8" rx="4" fill="#2E6566"/>
+    <rect x="1058" y="520" width="36" height="8" rx="4" fill="#2E6566"/>
+  </g>
+</svg>

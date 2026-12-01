@@ -1651,7 +1651,7 @@
 
       </div><!-- /featured grid -->
 
-      <button class="more-toggle" onclick="toggleMore()">Show more work (8) ↓</button>
+      <button class="more-toggle" onclick="toggleMore()">Show more work (9) ↓</button>
 
       <div class="projects-grid more-grid" id="moreGrid">
 
@@ -1694,6 +1694,28 @@
           </div>
           <div class="pc-stats">
             <span>€44.6M spend</span><span>·</span><span>21 categories</span><span>·</span><span>€1.57M/yr potential</span>
+          </div>
+          <span class="pc-arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- More · Procurement — demand & purchase planning -->
+      <a href="#" class="project-card" data-cat="procurement" onclick="openProject('planning'); return false;">
+        <div class="project-bg" style="
+          background:
+            linear-gradient(to top, rgba(14,42,42,0.92) 0%, rgba(14,42,42,0.4) 38%, transparent 65%),
+            url('img/planning-card.svg') center / cover no-repeat,
+            #0E2A2A;
+        "></div>
+        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(14,42,42,0.96) 0%, rgba(14,42,42,0.6) 35%, transparent 62%);">
+          <div class="pc-label">Purchase planning · Excel</div>
+          <div class="pc-title">Demand &amp; Purchase Planning</div>
+          <div class="pc-subtitle">From a sales forecast to purchase orders for every component — and the best response to a chip shortage</div>
+          <div class="pc-chips">
+            <span class="pc-chip">Excel</span><span class="pc-chip">Forecasting</span><span class="pc-chip">MRP</span><span class="pc-chip">Scenario</span>
+          </div>
+          <div class="pc-stats">
+            <span>640k boxes</span><span>·</span><span>10 components</span><span>·</span><span>MAPE 6.5%</span>
           </div>
           <span class="pc-arrow">↗</span>
         </div>
@@ -3788,6 +3810,60 @@
           <div class="pd-stack-group-label">Stack</div>
           <div class="pd-stack">
             <span class="pd-chip">Excel</span><span class="pd-chip">TCO model</span><span class="pd-chip">Scenario analysis</span><span class="pd-chip">Python</span><span class="pd-chip">openpyxl</span><span class="pd-chip">Strategic sourcing</span>
+          </div>
+        </div>`
+    },
+    planning: {
+      title: 'Demand & Purchase Planning',
+      company: 'Procurement case · set-top boxes (HD and 4K), plan for 2021 (synthetic, NDA-safe) · Excel',
+      period: '2026',
+      tabs: ['Overview', 'Analysis', 'Results'],
+      overview: `
+        <div class="pd-body" style="display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:10px;color:#AEAEAD;background:#F5F5F3;border-radius:4px;padding:6px 10px;">Procurement case · synthetic data set in 2018–2021, the years I planned purchasing of set-top box components · <a href="https://github.com/JuliaVMosina/demand-purchase-planning" target="_blank" style="color:#1A4A9A;">model on GitHub ↗</a></div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:4px;">The question</div>
+            <div style="font-size:14px;color:#1E1E1C;line-height:1.5;">How many boxes will we sell next year, what do we need to order for every component and when — and what do we do if the chipset supplier puts us on <strong>allocation</strong> before the Q4 peak?</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">Approach</div>
+            <ul style="font-size:14px;color:#1E1E1C;line-height:1.7;margin:0 0 0 16px;padding:0;">
+              <li><strong>Forecast</strong>: seasonal index × trend for HD and 4K, checked in a backtest on the last year</li>
+              <li><strong>Bill of materials</strong>: demand exploded into 10 components (PCBA, chipset, power, remote, enclosure, cable, packaging)</li>
+              <li><strong>Purchase plan</strong> (MRP logic): safety stock, MOQ, order multiples, lead times, past-due flags</li>
+              <li><strong>Shortage scenario</strong>: four responses to a chipset allocation compared on cost</li>
+            </ul>
+          </div>
+          <img src="img/planning-forecast.png" alt="Forecast" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+        </div>`,
+      analysis: `
+        <div class="pd-body" style="display:flex;flex-direction:column;gap:20px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">Forecast and backtest</div>
+            <img src="img/planning-forecast-sheet.png" alt="Forecast sheet" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+            <div style="font-size:13px;color:#1E1E1C;line-height:1.5;margin-top:6px;">Fitted on 2018–2019 and tested on actual 2020: monthly error (MAPE) 6.5% for HD and 6.6% for 4K. The error also sets the safety stock.</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">Purchase plan per component</div>
+            <img src="img/planning-purchase-plan-sheet.png" alt="Purchase plan" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+            <div style="font-size:13px;color:#1E1E1C;line-height:1.5;margin-top:6px;">Requirement = next month's forecast; a receipt is planned when stock would fall below safety stock (at least the MOQ, rounded to the order multiple) and released lead-time months earlier.</div>
+          </div>
+        </div>`,
+      results: `
+        <div class="pd-kpis">
+          <div class="pd-kpi"><div class="pd-kpi-value">640k</div><div class="pd-kpi-label">Boxes forecast for 2021: 4K +15%, HD −8%</div></div>
+          <div class="pd-kpi"><div class="pd-kpi-value">€11.9M</div><div class="pd-kpi-label">Purchase orders to release for 10 components</div></div>
+          <div class="pd-kpi"><div class="pd-kpi-value">€758k</div><div class="pd-kpi-label">Saved in the chip shortage by pre-buying instead of accepting allocation</div></div>
+        </div>
+        <img src="img/planning-shortage-scenario-sheet.png" alt="Shortage scenario" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;margin:4px 0 10px;">
+        <div class="pd-body">
+          <p><strong>Chipset allocation</strong> (70% confirmed, lead time 16 → 30 weeks): doing nothing leaves ~56k 4K boxes unbuilt (~€792k lost margin). Pre-buying the gap costs ~€34k in holding cost; a second source helps next year's supply but costs more in this peak. With a 30-week lead time, the order for the autumn peak has to be placed in January.</p>
+          <p style="font-size:12px;color:#AEAEAD;">Live Excel model: change a lead time, an MOQ, the service level or the allocation and the plan updates.</p>
+        </div>
+        <div class="pd-stack-group" style="margin-top:6px;">
+          <div class="pd-stack-group-label">Stack</div>
+          <div class="pd-stack">
+            <span class="pd-chip">Excel</span><span class="pd-chip">Demand forecasting</span><span class="pd-chip">MRP</span><span class="pd-chip">Safety stock</span><span class="pd-chip">Scenario analysis</span><span class="pd-chip">Python</span>
           </div>
         </div>`
     },
