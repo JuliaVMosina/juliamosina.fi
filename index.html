@@ -1651,7 +1651,7 @@
 
       </div><!-- /featured grid -->
 
-      <button class="more-toggle" onclick="toggleMore()">Show more work (6) ↓</button>
+      <button class="more-toggle" onclick="toggleMore()">Show more work (7) ↓</button>
 
       <div class="projects-grid more-grid" id="moreGrid">
 
@@ -1672,6 +1672,28 @@
           </div>
           <div class="pc-stats">
             <span>3 suppliers</span><span>·</span><span>8 cost elements</span><span>·</span><span>€134k/yr saved</span>
+          </div>
+          <span class="pc-arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- More · Procurement — supplier performance scorecard -->
+      <a href="#" class="project-card" data-cat="procurement analytics" onclick="openProject('scorecard'); return false;">
+        <div class="project-bg" style="
+          background:
+            linear-gradient(to top, rgba(15,31,51,0.92) 0%, rgba(15,31,51,0.4) 38%, transparent 65%),
+            url('img/scorecard-card.svg') center / cover no-repeat,
+            #0F1F33;
+        "></div>
+        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(15,31,51,0.96) 0%, rgba(15,31,51,0.6) 35%, transparent 62%);">
+          <div class="pc-label">Procurement analytics · Power BI</div>
+          <div class="pc-title">Supplier Performance Scorecard</div>
+          <div class="pc-subtitle">OTIF, defects, price vs target and single-source risk in one weighted supplier score — keep, watch or act now</div>
+          <div class="pc-chips">
+            <span class="pc-chip">Power BI</span><span class="pc-chip">DAX</span><span class="pc-chip">Supplier KPIs</span><span class="pc-chip">Python</span>
+          </div>
+          <div class="pc-stats">
+            <span>10 suppliers</span><span>·</span><span>4 pages</span><span>·</span><span>Score 0–100</span>
           </div>
           <span class="pc-arrow">↗</span>
         </div>
@@ -3744,6 +3766,54 @@
           <div class="pd-stack-group-label">Stack</div>
           <div class="pd-stack">
             <span class="pd-chip">Excel</span><span class="pd-chip">TCO model</span><span class="pd-chip">Scenario analysis</span><span class="pd-chip">Python</span><span class="pd-chip">openpyxl</span><span class="pd-chip">Strategic sourcing</span>
+          </div>
+        </div>`
+    },
+    scorecard: {
+      title: 'Supplier Performance Scorecard',
+      company: 'Procurement case · electronics components, 10 suppliers (synthetic, NDA-safe) · Power BI',
+      period: '2026',
+      tabs: ['Overview', 'Dashboard', 'Results'],
+      overview: `
+        <div class="pd-body" style="display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:10px;color:#AEAEAD;background:#F5F5F3;border-radius:4px;padding:6px 10px;">Procurement case · synthetic data modelled on real electronics supplier management · <a href="https://github.com/JuliaVMosina/supplier-scorecard-dashboard" target="_blank" style="color:#1A4A9A;">report, data &amp; DAX on GitHub ↗</a></div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:4px;">The question</div>
+            <div style="font-size:14px;color:#1E1E1C;line-height:1.5;">A consumer-electronics producer buys components from <strong>10 direct suppliers</strong> in Asia and Europe. Which suppliers should we grow, which should we watch, and where do we need to act now?</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">What I built</div>
+            <ul style="font-size:14px;color:#1E1E1C;line-height:1.7;margin:0 0 0 16px;padding:0;">
+              <li>A <strong>weighted supplier score 0–100</strong>: delivery (OTIF) 30% · quality (defect PPM) 30% · cost (price vs target) 20% · lead-time stability 10% · risk &amp; ESG 10%</li>
+              <li>Status rules: <strong>Keep &amp; grow</strong> ≥ 85 · <strong>Watch</strong> 70–84 · <strong>Act now</strong> &lt; 70</li>
+              <li>Star schema on PO lines, incoming inspections and claims; all KPIs as DAX measures</li>
+              <li>4 pages: scorecard, trends, supplier drill-through, risk &amp; cost</li>
+            </ul>
+          </div>
+          <img src="img/scorecard-p1-scorecard.png" alt="Executive scorecard" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+        </div>`,
+      dashboard: `
+        <div class="pd-body" style="display:flex;flex-direction:column;gap:18px;">
+          <div><img src="img/scorecard-p1-scorecard.png" alt="Executive scorecard" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Executive Scorecard — KPI cards and all suppliers ranked by score, with status and colour-coded OTIF and defects.</div></div>
+          <div><img src="img/scorecard-p2-trends.png" alt="Trends" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Trends — OTIF and defects by quarter against a 95% target; two supplier stories highlighted.</div></div>
+          <div><img src="img/scorecard-p3-supplier-detail.png" alt="Supplier detail" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Supplier Detail (drill-through) — profile, score breakdown, monthly OTIF and defects, top parts and quality claims.</div></div>
+          <div><img src="img/scorecard-p4-risk-cost.png" alt="Risk and cost" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Risk &amp; Cost — price vs defects (bubble = spend), single-source spend by category, claims and recovery.</div></div>
+        </div>`,
+      results: `
+        <div class="pd-kpis">
+          <div class="pd-kpi"><div class="pd-kpi-value">−10% / 2,000 ppm</div><div class="pd-kpi-label">Cheapest supplier: best price, worst quality — score 53, act now</div></div>
+          <div class="pd-kpi"><div class="pd-kpi-value">18.5%</div><div class="pd-kpi-label">Spend on a single source (chipsets) → second source qualified</div></div>
+          <div class="pd-kpi"><div class="pd-kpi-value">73%</div><div class="pd-kpi-label">Claim value recovered · 30 claims still open</div></div>
+        </div>
+        <div class="pd-body">
+          <p><strong>Cheapest is not best value.</strong> The cable supplier is ~10% below target price but had OTIF 78% and the highest defect rate. After a corrective action plan agreed in Q3-2024, OTIF rose to ~90–95% and defects fell from ~2,500 to ~650 ppm.</p>
+          <p><strong>Single source = supply risk.</strong> The chipset supplier has excellent quality, but in the 2024 shortage OTIF fell to ~55% and lead time grew by ~15 days. Chipsets are the only single-source category, so a second source was qualified in 2025.</p>
+          <p style="font-size:12px;color:#AEAEAD;">DAX highlights: OTIF from on-time × in-full flags, defect PPM from inspections, lead-time variability (stdev ÷ mean), score components through a disconnected table, conditional formatting driven by colour measures.</p>
+        </div>
+        <div class="pd-stack-group" style="margin-top:6px;">
+          <div class="pd-stack-group-label">Stack</div>
+          <div class="pd-stack">
+            <span class="pd-chip">Power BI</span><span class="pd-chip">DAX</span><span class="pd-chip">Star schema</span><span class="pd-chip">Drill-through</span><span class="pd-chip">Python</span><span class="pd-chip">Supplier management</span>
           </div>
         </div>`
     },

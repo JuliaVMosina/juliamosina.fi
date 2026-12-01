@@ -1,0 +1,78 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="675" fill="#0F1F33"/>
+  <radialGradient id="sg1" cx="0.88" cy="0.1" r="0.7">
+    <stop offset="0" stop-color="#0F766E" stop-opacity="0.35"/>
+    <stop offset="1" stop-color="#0F766E" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="sg2" cx="0.05" cy="0.95" r="0.7">
+    <stop offset="0" stop-color="#5B8DB8" stop-opacity="0.2"/>
+    <stop offset="1" stop-color="#5B8DB8" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1200" height="675" fill="url(#sg1)"/>
+  <rect width="1200" height="675" fill="url(#sg2)"/>
+
+  <g opacity="0.97">
+    <!-- KPI cards row -->
+    <g>
+      <rect x="90" y="60" width="160" height="70" rx="10" fill="#1A2E47" stroke="#2A4466"/>
+      <rect x="106" y="76" width="70" height="8" rx="4" fill="#3B5878"/>
+      <rect x="106" y="94" width="88" height="20" rx="5" fill="#E59820"/>
+      <rect x="266" y="60" width="160" height="70" rx="10" fill="#1A2E47" stroke="#2A4466"/>
+      <rect x="282" y="76" width="70" height="8" rx="4" fill="#3B5878"/>
+      <rect x="282" y="94" width="64" height="20" rx="5" fill="#E59820"/>
+      <rect x="442" y="60" width="160" height="70" rx="10" fill="#1A2E47" stroke="#2A4466"/>
+      <rect x="458" y="76" width="70" height="8" rx="4" fill="#3B5878"/>
+      <rect x="458" y="94" width="76" height="20" rx="5" fill="#CBD5E1"/>
+      <rect x="618" y="60" width="160" height="70" rx="10" fill="#1A2E47" stroke="#2A4466"/>
+      <rect x="634" y="76" width="70" height="8" rx="4" fill="#3B5878"/>
+      <rect x="634" y="94" width="84" height="20" rx="5" fill="#CBD5E1"/>
+    </g>
+
+    <!-- Scorecard table -->
+    <rect x="90" y="150" width="688" height="400" rx="12" fill="#1A2E47" stroke="#2A4466"/>
+    <g fill="#3B5878">
+      <rect x="114" y="172" width="90" height="8" rx="4"/>
+      <rect x="300" y="172" width="44" height="8" rx="4"/>
+      <rect x="380" y="172" width="60" height="8" rx="4"/>
+      <rect x="480" y="172" width="50" height="8" rx="4"/>
+      <rect x="570" y="172" width="70" height="8" rx="4"/>
+      <rect x="680" y="172" width="70" height="8" rx="4"/>
+    </g>
+    <line x1="114" y1="192" x2="754" y2="192" stroke="#3B5878" stroke-width="1.5"/>
+    <!-- rows: name bar, score cell, status bar, metric bars -->
+    <g>
+      <rect x="114" y="206" width="150" height="9" rx="4" fill="#7E93AB"/><rect x="296" y="200" width="52" height="22" rx="3" fill="#B91C1C"/><rect x="380" y="206" width="56" height="9" rx="4" fill="#7E93AB"/><rect x="480" y="206" width="46" height="9" rx="4" fill="#B91C1C"/><rect x="570" y="206" width="46" height="9" rx="4" fill="#B91C1C"/><rect x="690" y="206" width="40" height="9" rx="4" fill="#7E93AB"/>
+      <rect x="114" y="240" width="160" height="9" rx="4" fill="#7E93AB"/><rect x="296" y="234" width="52" height="22" rx="3" fill="#B91C1C"/><rect x="380" y="240" width="56" height="9" rx="4" fill="#7E93AB"/><rect x="480" y="240" width="46" height="9" rx="4" fill="#E59820"/><rect x="570" y="240" width="46" height="9" rx="4" fill="#E59820"/><rect x="690" y="240" width="40" height="9" rx="4" fill="#7E93AB"/>
+      <rect x="114" y="274" width="140" height="9" rx="4" fill="#7E93AB"/><rect x="296" y="268" width="52" height="22" rx="3" fill="#E59820"/><rect x="380" y="274" width="44" height="9" rx="4" fill="#7E93AB"/><rect x="480" y="274" width="46" height="9" rx="4" fill="#E59820"/><rect x="570" y="274" width="46" height="9" rx="4" fill="#E59820"/><rect x="690" y="274" width="40" height="9" rx="4" fill="#7E93AB"/>
+      <rect x="114" y="308" width="120" height="9" rx="4" fill="#7E93AB"/><rect x="296" y="302" width="52" height="22" rx="3" fill="#E59820"/><rect x="380" y="308" width="44" height="9" rx="4" fill="#7E93AB"/><rect x="480" y="308" width="46" height="9" rx="4" fill="#E59820"/><rect x="570" y="308" width="46" height="9" rx="4" fill="#0F766E"/><rect x="690" y="308" width="40" height="9" rx="4" fill="#7E93AB"/>
+      <rect x="114" y="342" width="150" height="9" rx="4" fill="#7E93AB"/><rect x="296" y="336" width="52" height="22" rx="3" fill="#E59820"/><rect x="380" y="342" width="44" height="9" rx="4" fill="#7E93AB"/><rect x="480" y="342" width="46" height="9" rx="4" fill="#E59820"/><rect x="570" y="342" width="46" height="9" rx="4" fill="#0F766E"/><rect x="690" y="342" width="40" height="9" rx="4" fill="#7E93AB"/>
+      <rect x="114" y="376" width="130" height="9" rx="4" fill="#7E93AB"/><rect x="296" y="370" width="52" height="22" rx="3" fill="#E59820"/><rect x="380" y="376" width="44" height="9" rx="4" fill="#7E93AB"/><rect x="480" y="376" width="46" height="9" rx="4" fill="#B91C1C"/><rect x="570" y="376" width="46" height="9" rx="4" fill="#0F766E"/><rect x="690" y="376" width="40" height="9" rx="4" fill="#7E93AB"/>
+      <rect x="114" y="410" width="160" height="9" rx="4" fill="#7E93AB"/><rect x="296" y="404" width="52" height="22" rx="3" fill="#E59820"/><rect x="380" y="410" width="44" height="9" rx="4" fill="#7E93AB"/><rect x="480" y="410" width="46" height="9" rx="4" fill="#E59820"/><rect x="570" y="410" width="46" height="9" rx="4" fill="#E59820"/><rect x="690" y="410" width="40" height="9" rx="4" fill="#7E93AB"/>
+      <rect x="114" y="444" width="140" height="9" rx="4" fill="#7E93AB"/><rect x="296" y="438" width="52" height="22" rx="3" fill="#0F766E"/><rect x="380" y="444" width="70" height="9" rx="4" fill="#7E93AB"/><rect x="480" y="444" width="46" height="9" rx="4" fill="#0F766E"/><rect x="570" y="444" width="46" height="9" rx="4" fill="#0F766E"/><rect x="690" y="444" width="40" height="9" rx="4" fill="#7E93AB"/>
+      <rect x="114" y="478" width="110" height="9" rx="4" fill="#7E93AB"/><rect x="296" y="472" width="52" height="22" rx="3" fill="#0F766E"/><rect x="380" y="478" width="70" height="9" rx="4" fill="#7E93AB"/><rect x="480" y="478" width="46" height="9" rx="4" fill="#0F766E"/><rect x="570" y="478" width="46" height="9" rx="4" fill="#0F766E"/><rect x="690" y="478" width="40" height="9" rx="4" fill="#7E93AB"/>
+    </g>
+
+    <!-- Scatter tile: cheapest != best value -->
+    <rect x="798" y="60" width="312" height="300" rx="12" fill="#1A2E47" stroke="#2A4466"/>
+    <rect x="818" y="80" width="130" height="9" rx="4" fill="#3B5878"/>
+    <line x1="840" y1="330" x2="1090" y2="330" stroke="#3B5878" stroke-width="1.5"/>
+    <line x1="840" y1="110" x2="840" y2="330" stroke="#3B5878" stroke-width="1.5"/>
+    <line x1="980" y1="110" x2="980" y2="330" stroke="#5A7391" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <line x1="840" y1="270" x2="1090" y2="270" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5"/>
+    <circle cx="868" cy="128" r="11" fill="#B91C1C"/>
+    <circle cx="935" cy="205" r="9" fill="#B91C1C"/>
+    <circle cx="955" cy="222" r="9" fill="#E59820"/>
+    <circle cx="985" cy="292" r="26" fill="#0F766E" fill-opacity="0.9"/>
+    <circle cx="990" cy="305" r="13" fill="#E59820"/>
+    <circle cx="1048" cy="278" r="11" fill="#E59820"/>
+    <circle cx="1030" cy="266" r="6" fill="#E59820"/>
+    <circle cx="1060" cy="300" r="5" fill="#E59820"/>
+
+    <!-- Trend tile -->
+    <rect x="798" y="380" width="312" height="170" rx="12" fill="#1A2E47" stroke="#2A4466"/>
+    <rect x="818" y="400" width="110" height="9" rx="4" fill="#3B5878"/>
+    <line x1="830" y1="448" x2="1090" y2="448" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 5"/>
+    <polyline points="830,520 856,494 882,524 908,500 934,496 960,512 986,512 1012,470 1038,462 1064,452 1090,456" stroke="#B91C1C" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+    <polyline points="830,446 856,446 882,452 908,454 934,454 960,486 986,528 1012,524 1038,480 1064,470 1090,454" stroke="#E59820" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  </g>
+</svg>
