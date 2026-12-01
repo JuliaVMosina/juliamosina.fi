@@ -1651,7 +1651,7 @@
 
       </div><!-- /featured grid -->
 
-      <button class="more-toggle" onclick="toggleMore()">Show more work (7) ↓</button>
+      <button class="more-toggle" onclick="toggleMore()">Show more work (8) ↓</button>
 
       <div class="projects-grid more-grid" id="moreGrid">
 
@@ -1672,6 +1672,28 @@
           </div>
           <div class="pc-stats">
             <span>3 suppliers</span><span>·</span><span>8 cost elements</span><span>·</span><span>€134k/yr saved</span>
+          </div>
+          <span class="pc-arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- More · Procurement — spend analysis & Kraljic -->
+      <a href="#" class="project-card" data-cat="procurement" onclick="openProject('kraljic'); return false;">
+        <div class="project-bg" style="
+          background:
+            linear-gradient(to top, rgba(30,27,58,0.92) 0%, rgba(30,27,58,0.4) 38%, transparent 65%),
+            url('img/kraljic-card.svg') center / cover no-repeat,
+            #1E1B3A;
+        "></div>
+        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(30,27,58,0.96) 0%, rgba(30,27,58,0.6) 35%, transparent 62%);">
+          <div class="pc-label">Category management · Excel</div>
+          <div class="pc-title">Spend Analysis &amp; Kraljic Category Strategy</div>
+          <div class="pc-subtitle">Where the money goes, which categories carry supply risk, and a savings plan by lever</div>
+          <div class="pc-chips">
+            <span class="pc-chip">Excel</span><span class="pc-chip">Kraljic</span><span class="pc-chip">Spend analysis</span><span class="pc-chip">Python</span>
+          </div>
+          <div class="pc-stats">
+            <span>€44.6M spend</span><span>·</span><span>21 categories</span><span>·</span><span>€1.57M/yr potential</span>
           </div>
           <span class="pc-arrow">↗</span>
         </div>
@@ -3766,6 +3788,64 @@
           <div class="pd-stack-group-label">Stack</div>
           <div class="pd-stack">
             <span class="pd-chip">Excel</span><span class="pd-chip">TCO model</span><span class="pd-chip">Scenario analysis</span><span class="pd-chip">Python</span><span class="pd-chip">openpyxl</span><span class="pd-chip">Strategic sourcing</span>
+          </div>
+        </div>`
+    },
+    kraljic: {
+      title: 'Spend Analysis & Kraljic Category Strategy',
+      company: 'Procurement case · consumer electronics, 132 suppliers, 21 categories (synthetic, NDA-safe) · Excel',
+      period: '2026',
+      tabs: ['Overview', 'Analysis', 'Results'],
+      overview: `
+        <div class="pd-body" style="display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:10px;color:#AEAEAD;background:#F5F5F3;border-radius:4px;padding:6px 10px;">Procurement case · synthetic data modelled on real electronics procurement · same company as the Supplier Scorecard · <a href="https://github.com/JuliaVMosina/spend-analysis-kraljic" target="_blank" style="color:#1A4A9A;">model on GitHub ↗</a></div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:4px;">The question</div>
+            <div style="font-size:14px;color:#1E1E1C;line-height:1.5;">A set-top box producer spends <strong>€44.6M a year with 132 suppliers</strong>. Where does the money go, which categories put supply at risk, and where is the savings potential?</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">Approach</div>
+            <ul style="font-size:14px;color:#1E1E1C;line-height:1.7;margin:0 0 0 16px;padding:0;">
+              <li><strong>Spend cube</strong>: category × year × business unit, contract and PO compliance</li>
+              <li><strong>Pareto / ABC</strong> of suppliers and the tail</li>
+              <li><strong>Kraljic matrix</strong>: supply risk (5 weighted factors) vs profit impact (spend band + criticality)</li>
+              <li>A <strong>strategy and an action for every category</strong>, savings plan by lever, payment-terms effect</li>
+            </ul>
+          </div>
+          <img src="img/kraljic-matrix.png" alt="Kraljic matrix" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+        </div>`,
+      analysis: `
+        <div class="pd-body" style="display:flex;flex-direction:column;gap:20px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">Spend cube</div>
+            <img src="img/kraljic-spend-cube.png" alt="Spend cube" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+            <div style="font-size:13px;color:#1E1E1C;line-height:1.5;margin-top:6px;">PCBA / EMS alone is ~42% of spend. A third of indirect spend is bought outside contracts — marketing, MRO and office supplies the most.</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">Supplier Pareto</div>
+            <img src="img/kraljic-pareto.png" alt="Pareto" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+            <div style="font-size:13px;color:#1E1E1C;line-height:1.5;margin-top:6px;">16 suppliers (12%) make 80% of spend; 72 tail suppliers make only 3% but most of the purchasing workload.</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">Category strategies</div>
+            <img src="img/kraljic-category-strategy.png" alt="Category strategy" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+          </div>
+        </div>`,
+      results: `
+        <div class="pd-kpis">
+          <div class="pd-kpi"><div class="pd-kpi-value">€1.57M</div><div class="pd-kpi-label">Annual savings potential (3.5% of spend)</div></div>
+          <div class="pd-kpi"><div class="pd-kpi-value">€1.06M</div><div class="pd-kpi-label">Working capital released once: payment terms to 60 days</div></div>
+          <div class="pd-kpi"><div class="pd-kpi-value">33%</div><div class="pd-kpi-label">Indirect spend off contract today</div></div>
+        </div>
+        <img src="img/kraljic-savings-plan.png" alt="Savings plan" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;margin:4px 0 10px;">
+        <div class="pd-body">
+          <p><strong>Strategic</strong> (PCBA / EMS, chipsets, memory — 60% of spend): long-term agreements, joint forecasts and cost-down roadmaps. <strong>Leverage</strong> (logistics, power supplies, plastics, remotes, IT): tenders with bundled volume — the largest lever. <strong>Bottlenecks</strong> (Wi-Fi modules, tuners, certification): secure supply with a second source and buffer stock. <strong>Non-critical</strong>: fewer suppliers, catalogues and a PO-before-invoice rule.</p>
+          <p style="font-size:12px;color:#AEAEAD;">Live Excel model: change a risk score, a weight or a threshold and quadrants, savings and charts update. Savings rates are planning assumptions, not negotiated results.</p>
+        </div>
+        <div class="pd-stack-group" style="margin-top:6px;">
+          <div class="pd-stack-group-label">Stack</div>
+          <div class="pd-stack">
+            <span class="pd-chip">Excel</span><span class="pd-chip">Spend analysis</span><span class="pd-chip">Kraljic matrix</span><span class="pd-chip">Category management</span><span class="pd-chip">Python</span><span class="pd-chip">openpyxl</span>
           </div>
         </div>`
     },
