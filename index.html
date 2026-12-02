@@ -1385,6 +1385,125 @@
       .mid-row { grid-template-columns: 1fr; }
       #travel-map { height: 320px; }
     }
+
+    /* ══ Project cards — light editorial style ══ */
+    .project-card {
+      --accent: #7F99B5;
+      display: flex;
+      flex-direction: column;
+      background: #FBFAF8;
+      border: 1px solid #E6E3DC;
+      border-radius: 12px;
+      box-shadow: none;
+      cursor: pointer;
+      transition: border-color .35s ease, background-color .35s ease;
+    }
+    .project-card:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: #C9C4B9;
+      background: #FFFFFF;
+    }
+    .project-card:focus-visible { outline: 2px solid #1A4A9A; outline-offset: 3px; }
+    .project-bg {
+      position: relative;
+      inset: auto;
+      flex: 1 1 auto;
+      min-height: 110px;
+      margin: 10px 10px 0;
+      border-radius: 7px;
+      background-color: #F3F1EC;
+      background-color: color-mix(in srgb, var(--accent) 8%, #F4F2ED);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: auto 84%;
+      transition: background-color .45s ease, background-size .6s ease;
+    }
+    .project-card:hover .project-bg {
+      transform: none;
+      background-color: color-mix(in srgb, var(--accent) 12%, #F4F2ED);
+      background-size: auto 87%;
+    }
+    .project-content.pc-v2 {
+      position: relative;
+      inset: auto;
+      z-index: auto;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 18px 22px 18px;
+      background: none;
+    }
+    .pc-label {
+      justify-content: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9C9990;
+    }
+    .pc-label::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .pc-title {
+      font-size: 19px;
+      font-weight: 600;
+      color: #151514;
+      letter-spacing: -0.35px;
+      line-height: 1.25;
+      padding-right: 30px;
+    }
+    .pc-subtitle {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: #7A776F;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pc-chips { gap: 0; margin-top: 12px; }
+    .pc-chip {
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      background: none;
+      font-size: 11px;
+      color: #8F8C84;
+    }
+    .pc-chip + .pc-chip::before { content: '·'; margin: 0 7px; color: #C9C5BC; }
+    .pc-stats {
+      gap: 7px;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid #ECE9E2;
+    }
+    .pc-stats span { font-size: 11px; color: #4F4D48; font-variant-numeric: tabular-nums; }
+    .pc-stats span:nth-child(even) { color: #C9C5BC; }
+    .pc-arrow {
+      top: 17px;
+      right: 20px;
+      bottom: auto;
+      font-size: 16px;
+      color: #B9B5AC;
+      transition: color .35s ease, transform .35s ease;
+    }
+    .project-card:hover .pc-arrow { color: #151514; transform: translate(3px, -3px); }
+    .explore-cursor { display: none !important; }
+    @media (max-width: 768px) {
+      .projects-grid { grid-auto-rows: auto; }
+      .project-card { aspect-ratio: auto; }
+      .project-bg { flex: 0 0 170px; }
+      .pc-title { font-size: 18px; }
+    }
   </style>
 </head>
 <body>
@@ -1562,14 +1681,9 @@
       <div class="projects-grid">
 
       <!-- 1. Thesis — dbt pipeline diagram bg + plum gradient -->
-      <a href="#" class="project-card" data-cat="analytics engineering" onclick="openProject('thesis'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(40,14,46,0.96) 0%, rgba(40,14,46,0.45) 32%, rgba(40,14,46,0.05) 55%),
-            url('img/thesis-pipeline-card.png') center center / cover no-repeat,
-            #f4f1f5;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(40,14,46,0.97) 0%, rgba(40,14,46,0.82) 30%, transparent 58%);">
+      <a href="#" class="project-card" data-cat="analytics engineering" style="--accent:#7F99B5" onclick="openProject('thesis'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/thesis.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">Bachelor's Thesis</div>
           <div class="pc-title">End-to-end Product Analytics</div>
           <div class="pc-subtitle">User behavior, funnel analysis, retention & revenue impact</div>
@@ -1584,14 +1698,9 @@
       </a>
 
       <!-- 2. KONE — graphic bg (mini-dashboard), gradient, text bottom -->
-      <a href="#" class="project-card" data-cat="analytics" onclick="openProject('kone'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(7,24,69,0.9) 0%, rgba(7,24,69,0.35) 35%, transparent 60%),
-            url('img/kone-card.svg') center / cover no-repeat,
-            #071845;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(7,24,69,0.97) 0%, rgba(7,24,69,0.75) 28%, transparent 55%);">
+      <a href="#" class="project-card" data-cat="analytics" style="--accent:#6E9A94" onclick="openProject('kone'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/kone.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">Inspired by KONE</div>
           <div class="pc-title">Corporate BI Dashboard</div>
           <div class="pc-subtitle">Service operations KPIs across 4 global regions & 3 revenue lines</div>
@@ -1606,14 +1715,9 @@
       </a>
 
       <!-- 3. Timebook — dashboard bg + vertical gradient -->
-      <a href="#" class="project-card" data-cat="analytics" onclick="openProject('timebook'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(36,16,70,0.9) 0%, rgba(36,16,70,0.35) 35%, transparent 60%),
-            url('img/timebook-card.png?v=2') center / cover no-repeat,
-            #241046;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(36,16,70,0.97) 0%, rgba(36,16,70,0.78) 28%, transparent 55%);">
+      <a href="#" class="project-card" data-cat="analytics" style="--accent:#C8A15E" onclick="openProject('timebook'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/timebook.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">Timebook · Senior Product Analyst</div>
           <div class="pc-title">Team Performance & Workload Dashboard</div>
           <div class="pc-subtitle">Real work — delivery, workload, demand-coverage & revenue reporting</div>
@@ -1628,14 +1732,9 @@
       </a>
 
       <!-- 4 (featured). Databricks — electricity lakehouse -->
-      <a href="#" class="project-card" data-cat="engineering" onclick="openProject('databricks'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(22,32,46,0.92) 0%, rgba(22,32,46,0.4) 38%, transparent 65%),
-            url('img/databricks-card.svg') center / cover no-repeat,
-            #16202E;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(22,32,46,0.96) 0%, rgba(22,32,46,0.6) 35%, transparent 62%);">
+      <a href="#" class="project-card" data-cat="engineering" style="--accent:#C27D64" onclick="openProject('databricks'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/databricks.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">Databricks · open data</div>
           <div class="pc-title">Finnish Electricity Market Analytics</div>
           <div class="pc-subtitle">Code-first PySpark medallion lakehouse on real Finnish energy data — with an ML demand forecast</div>
@@ -1656,14 +1755,9 @@
       <div class="projects-grid more-grid" id="moreGrid">
 
       <!-- More · Procurement — quote comparison & TCO -->
-      <a href="#" class="project-card" data-cat="procurement" onclick="openProject('tco'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(43,29,14,0.92) 0%, rgba(43,29,14,0.4) 38%, transparent 65%),
-            url('img/tco-card.svg') center / cover no-repeat,
-            #2B1D0E;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(43,29,14,0.96) 0%, rgba(43,29,14,0.6) 35%, transparent 62%);">
+      <a href="#" class="project-card" data-cat="procurement" style="--accent:#C8A15E" onclick="openProject('tco'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/tco.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">Procurement analytics · Excel</div>
           <div class="pc-title">Supplier Quote Comparison &amp; TCO</div>
           <div class="pc-subtitle">Cheapest quote vs lowest total cost — three PCBA suppliers, hidden costs and a dual-sourcing decision</div>
@@ -1678,14 +1772,9 @@
       </a>
 
       <!-- More · Procurement — spend analysis & Kraljic -->
-      <a href="#" class="project-card" data-cat="procurement" onclick="openProject('kraljic'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(30,27,58,0.92) 0%, rgba(30,27,58,0.4) 38%, transparent 65%),
-            url('img/kraljic-card.svg') center / cover no-repeat,
-            #1E1B3A;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(30,27,58,0.96) 0%, rgba(30,27,58,0.6) 35%, transparent 62%);">
+      <a href="#" class="project-card" data-cat="procurement" style="--accent:#7F99B5" onclick="openProject('kraljic'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/kraljic.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">Category management · Excel</div>
           <div class="pc-title">Spend Analysis &amp; Kraljic Category Strategy</div>
           <div class="pc-subtitle">Where the money goes, which categories carry supply risk, and a savings plan by lever</div>
@@ -1700,14 +1789,9 @@
       </a>
 
       <!-- More · Procurement — demand & purchase planning -->
-      <a href="#" class="project-card" data-cat="procurement" onclick="openProject('planning'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(14,42,42,0.92) 0%, rgba(14,42,42,0.4) 38%, transparent 65%),
-            url('img/planning-card.svg') center / cover no-repeat,
-            #0E2A2A;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(14,42,42,0.96) 0%, rgba(14,42,42,0.6) 35%, transparent 62%);">
+      <a href="#" class="project-card" data-cat="procurement" style="--accent:#6E9A94" onclick="openProject('planning'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/planning.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">Purchase planning · Excel</div>
           <div class="pc-title">Demand &amp; Purchase Planning</div>
           <div class="pc-subtitle">From a sales forecast to purchase orders for every component — and the best response to a chip shortage</div>
@@ -1722,14 +1806,9 @@
       </a>
 
       <!-- More · Procurement — supplier performance scorecard -->
-      <a href="#" class="project-card" data-cat="procurement analytics" onclick="openProject('scorecard'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(15,31,51,0.92) 0%, rgba(15,31,51,0.4) 38%, transparent 65%),
-            url('img/scorecard-card.svg') center / cover no-repeat,
-            #0F1F33;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(15,31,51,0.96) 0%, rgba(15,31,51,0.6) 35%, transparent 62%);">
+      <a href="#" class="project-card" data-cat="procurement analytics" style="--accent:#C27D64" onclick="openProject('scorecard'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/scorecard.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">Procurement analytics · Power BI</div>
           <div class="pc-title">Supplier Performance Scorecard</div>
           <div class="pc-subtitle">OTIF, defects, price vs target and single-source risk in one weighted supplier score — keep, watch or act now</div>
@@ -1744,14 +1823,9 @@
       </a>
 
       <!-- More · Fabric — cloud BI pipeline -->
-      <a href="#" class="project-card" data-cat="engineering analytics" onclick="openProject('fabric'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(6,40,36,0.92) 0%, rgba(6,40,36,0.4) 38%, transparent 65%),
-            url('img/fabric-card.svg') center / cover no-repeat,
-            #06302C;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(6,40,36,0.96) 0%, rgba(6,40,36,0.6) 35%, transparent 62%);">
+      <a href="#" class="project-card" data-cat="engineering analytics" style="--accent:#6E9A94" onclick="openProject('fabric'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/fabric.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">F-Group · Microsoft Fabric</div>
           <div class="pc-title">Retail Analytics — Cloud BI Pipeline</div>
           <div class="pc-subtitle">Fictional Finnish grocery chain — end-to-end on Fabric: OneLake, Data Factory & Power BI</div>
@@ -1766,14 +1840,9 @@
       </a>
 
       <!-- More · Product analytics — activation & retention -->
-      <a href="#" class="project-card" data-cat="analytics" onclick="openProject('productanalytics'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(14,59,46,0.92) 0%, rgba(14,59,46,0.4) 38%, transparent 65%),
-            url('img/pa-card.svg') center / cover no-repeat,
-            #0E3B2E;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(14,59,46,0.96) 0%, rgba(14,59,46,0.6) 35%, transparent 62%);">
+      <a href="#" class="project-card" data-cat="analytics" style="--accent:#7F99B5" onclick="openProject('productanalytics'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/productanalytics.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">Product analytics · PLG</div>
           <div class="pc-title">Activation & Retention Analysis</div>
           <div class="pc-subtitle">Activation funnel, time-to-value, North Star & cohort retention for a PLG SaaS — with clear product recommendations</div>
@@ -1788,14 +1857,9 @@
       </a>
 
       <!-- 6. Aspia — finance & HR exec dashboard -->
-      <a href="#" class="project-card" data-cat="analytics" onclick="openProject('aspia'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(27,43,64,0.92) 0%, rgba(27,43,64,0.4) 38%, transparent 65%),
-            url('img/aspia-card.svg') center / cover no-repeat,
-            #1B2B40;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(27,43,64,0.96) 0%, rgba(27,43,64,0.6) 35%, transparent 62%);">
+      <a href="#" class="project-card" data-cat="analytics" style="--accent:#C8A15E" onclick="openProject('aspia'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/aspia.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">Inspired by Aspia · Power BI</div>
           <div class="pc-title">Finance & HR Outsourcing — Exec Dashboard</div>
           <div class="pc-subtitle">Executive BI for a Nordic finance &amp; payroll outsourcing firm — revenue, churn & workforce utilization</div>
@@ -1810,14 +1874,9 @@
       </a>
 
       <!-- 7. Tableau — Finnish open data dashboards -->
-      <a href="#" class="project-card" data-cat="analytics" onclick="openProject('tableau'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(22,52,74,0.92) 0%, rgba(22,52,74,0.4) 38%, transparent 65%),
-            url('img/tableau-card.svg') center / cover no-repeat,
-            #16344A;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(22,52,74,0.96) 0%, rgba(22,52,74,0.6) 35%, transparent 62%);">
+      <a href="#" class="project-card" data-cat="analytics" style="--accent:#6E9A94" onclick="openProject('tableau'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/tableau.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">Finnish open data · Tableau</div>
           <div class="pc-title">Market &amp; Economy Dashboards</div>
           <div class="pc-subtitle">Three interactive Tableau Public dashboards on Finnish open data — hiring funnel, IT skill demand & the economy</div>
@@ -1832,14 +1891,9 @@
       </a>
 
       <!-- 8. A/B test — experimentation -->
-      <a href="#" class="project-card" data-cat="analytics" onclick="openProject('ab'); return false;">
-        <div class="project-bg" style="
-          background:
-            linear-gradient(to top, rgba(30,27,75,0.92) 0%, rgba(30,27,75,0.4) 38%, transparent 65%),
-            url('img/ab-card.svg') center / cover no-repeat,
-            #1E1B4B;
-        "></div>
-        <div class="project-content pc-v2" style="background: linear-gradient(to top, rgba(30,27,75,0.96) 0%, rgba(30,27,75,0.6) 35%, transparent 62%);">
+      <a href="#" class="project-card" data-cat="analytics" style="--accent:#C27D64" onclick="openProject('ab'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/ab.svg')"></div>
+        <div class="project-content pc-v2">
           <div class="pc-label">Experimentation · Python</div>
           <div class="pc-title">A/B Test — Restaurant-list Redesign</div>
           <div class="pc-subtitle">Decision-grade A/B test — power analysis, guardrails, segmentation & a ship decision (not just a p-value)</div>
