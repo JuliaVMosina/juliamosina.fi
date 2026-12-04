@@ -1503,6 +1503,16 @@
       .project-card { aspect-ratio: auto; }
       .project-bg { flex: 0 0 170px; }
       .pc-title { font-size: 18px; }
+      /* Project detail: in the page flow on mobile. As an absolute overlay it
+         collapsed to ~0 height once the cards grid was hidden (the right panel
+         has no fixed height on mobile), so only "Back" was visible. */
+      .project-detail { position: static; inset: auto; overflow: visible; padding: 8px 4px 32px; }
+      .pd-tab { padding: 8px 10px; }   /* 4 tabs fit in 375px without sideways scroll */
+    }
+    /* Cards keep their viewport-based height on desktop, but grow instead of
+       clipping text on short screens (phone landscape, small laptops). */
+    @media (min-width: 769px) {
+      .projects-grid { grid-auto-rows: minmax(calc((100vh - 100px) / 2), auto); }
     }
   </style>
 </head>
@@ -4312,6 +4322,8 @@
   function openProject(id) {
     const p = projectData[id];
     if (!p) return;
+    // Remember where the card list was (before the grid is hidden), to return there on "Back"
+    if (!document.getElementById('projectDetail').classList.contains('active')) _pdReturnY = window.scrollY;
 
     const paneContent = {
       Overview:  p.overview,
@@ -4352,13 +4364,20 @@
     document.getElementById('tab-projects').style.display = 'none';
     document.getElementById('projectDetail').classList.add('active');
     document.getElementById('projectDetail').scrollTop = 0;
+    if (window.innerWidth <= 768) {                     // mobile: detail is in the page flow
+      document.getElementById('projectDetail').scrollIntoView({ block: 'start' });
+    }
     history.replaceState(null, '', '#' + id);          // deep-linkable URL
     requestAnimationFrame(renderVisibleCharts);
   }
 
+  let _pdReturnY = null;
   function closeProject() {
+    const wasOpen = document.getElementById('projectDetail').classList.contains('active');
     document.getElementById('projectDetail').classList.remove('active');
     document.getElementById('tab-projects').style.display = '';
+    if (wasOpen && _pdReturnY !== null && window.innerWidth <= 768) window.scrollTo(0, _pdReturnY); // back to the card list
+    _pdReturnY = null;
     if (projectData[location.hash.replace('#', '')]) history.replaceState(null, '', location.pathname);
   }
 
@@ -4401,7 +4420,12 @@
   (function initFromHash() {
     const h = location.hash.replace('#', '');
     if (!h) return;
-    if (projectData[h]) { openProject(h); }
+    if (projectData[h]) {
+      openProject(h);
+      // mobile: the detail sits below the intro; scroll to it once the page has laid out
+      if (window.innerWidth <= 768) window.addEventListener('load', () =>
+        document.getElementById('projectDetail').scrollIntoView({ block: 'start' }));
+    }
     else { const t = document.querySelector('.nav-tab[data-tab="' + h + '"]'); if (t) t.click(); }
   })();
 
