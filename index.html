@@ -1715,10 +1715,10 @@
           <div class="pc-title">Corporate BI Dashboard</div>
           <div class="pc-subtitle">Service operations KPIs across 4 global regions & 3 revenue lines</div>
           <div class="pc-chips">
-            <span class="pc-chip">Power BI</span><span class="pc-chip">DAX</span><span class="pc-chip">SQL</span><span class="pc-chip">Corporate Analytics</span>
+            <span class="pc-chip">Power BI</span><span class="pc-chip">DAX</span><span class="pc-chip">Data modelling</span><span class="pc-chip">Corporate Analytics</span>
           </div>
           <div class="pc-stats">
-            <span>6 KPI cards</span><span>·</span><span>Drill-through</span><span>·</span><span>Star schema</span>
+            <span>6 pages</span><span>·</span><span>KPI targets</span><span>·</span><span>Drill-through</span>
           </div>
           <span class="pc-arrow">↗</span>
         </div>
@@ -3313,17 +3313,17 @@
           <div>
             <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">Design decisions</div>
             <ul style="font-size:14px;color:#1E1E1C;line-height:1.7;margin:0 0 0 16px;padding:0;">
-              <li><strong>Five KPI cards first.</strong> Leadership reads top-down — operational health is visible in 90 seconds before any drill-down.</li>
-              <li><strong>Replaced a donut with a horizontal bar chart</strong> for regions. Ranking by volume is far easier to read than comparing arc angles.</li>
-              <li><strong>Conditional color on KPIs</strong> (green/red vs target) via DAX measures — status is pre-attentive, no need to read the number to know if it's good.</li>
-              <li><strong>SQL star schema</strong> behind the model — a central fact table joined to date, region, and business-line dimensions, with time-intelligence DAX for YoY trends.</li>
-              <li><strong>Drill-through to a regional detail page</strong> with a dynamic title — keeps the overview clean while letting users reach root cause in two clicks.</li>
-              <li><strong>Custom muted theme</strong> instead of default Power BI colors — suppressed gridlines, one accent color, calmer palette for an executive audience.</li>
+              <li><strong>Revenue first, then five KPIs against targets.</strong> Uptime, renewal and unplanned calls turn green, amber or red against goals (97.5%, 90%, ≤ 5%), so leadership sees operational health before reading a single chart.</li>
+              <li><strong>Insight titles instead of chart names.</strong> “Service overtook New Building Solutions in 2024” tells the reader what to look for; the chart is the evidence.</li>
+              <li><strong>One chart form per question.</strong> Bars for ranking, lines for trends, a donut for a three-part status split, and a treemap for region → country. Value labels replace axes where the exact number matters.</li>
+              <li><strong>A shared Regions dimension.</strong> Calls, contracts, monthly KPIs and revenue all link to one Regions table and one calendar, so the Region and Year slicers and the drill-through filter every page the same way.</li>
+              <li><strong>Drill-through to a regional page</strong> with a dynamic title: the same KPIs and trends for one region, two clicks from the overview.</li>
+              <li><strong>A light sidebar layout.</strong> Page navigation and synced slicers sit on the left. One blue accent, with fixed colours for the three business lines across all pages.</li>
             </ul>
           </div>
           <div style="border-left:2px solid #E2E8F0;padding-left:12px;">
             <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:4px;">What changed along the way</div>
-            <div style="font-size:12px;color:#64748B;line-height:1.5;">First version used default styling, three competing blues on the trend lines, and snake_case field names exposed in the UI. I renamed every field to human-readable labels, gave each revenue line a distinct color, and rebuilt the theme — small things that move a dashboard from "analyst draft" to "executive-ready".</div>
+            <div style="font-size:12px;color:#64748B;line-height:1.5;">The first version had default styling, snake_case field names and three similar blues on the trend lines. A later review showed a modelling gap: the Region slicer only filtered service calls, so revenue and uptime ignored it and the regional page showed group-wide revenue. I added a shared Regions table, linked the calendar to the monthly tables, and then redesigned the layout: sidebar navigation, KPI targets, insight titles and a distinct chart form for each question.</div>
           </div>
         </div>`,
       results: `
@@ -3343,12 +3343,12 @@
           </div>
         </div>
         <div class="pd-body">
-          <p><strong>Key findings from the data:</strong> Greater China leads service call volume (7K+). Service revenue dominates and grows steadily, while New Building Solutions declines — consistent with post-peak construction cycles. Renewal rate at 89% signals strong retention, but a 5.8% emergency share flags a reactive maintenance pattern worth addressing.</p>
+          <p><strong>Key findings from the data:</strong> Greater China handles 41% of service calls and brings 37% of revenue. Service revenue grew 15% since 2023 and overtook New Building Solutions in 2024, while NBS fell 17% and Modernization grew fastest (+24%). Renewal is 89% (goal 90%) and even across regions. Unplanned calls (breakdowns, emergencies, entrapments) are 5.8% of all calls, above the 5% goal. As connected equipment grew from 28% to 42%, average repair time fell from 3.3 to 2.9 hours.</p>
         </div>
         <div class="pd-stack-group" style="margin-top:6px;">
           <div class="pd-stack-group-label">Stack</div>
           <div class="pd-stack">
-            <span class="pd-chip">Power BI</span><span class="pd-chip">DAX</span><span class="pd-chip">SQL Server</span><span class="pd-chip">Star schema</span><span class="pd-chip">Drill-through</span><span class="pd-chip">Row-level security</span>
+            <span class="pd-chip">Power BI</span><span class="pd-chip">DAX</span><span class="pd-chip">Python (synthetic data)</span><span class="pd-chip">Data modelling</span><span class="pd-chip">Drill-through</span><span class="pd-chip">Conditional formatting</span>
           </div>
         </div>
         <a href="https://github.com/JuliaVMosina/kone-service-dashboard" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:11px;font-weight:600;color:#1A4A9A;text-decoration:none;border:1px solid #1A4A9A;border-radius:4px;padding:6px 14px;">
