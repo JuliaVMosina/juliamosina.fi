@@ -3300,12 +3300,14 @@
           </div>
         </div>`,
       dashboard: `
-        <div class="pd-image">
-          <video controls style="width:100%;border-radius:6px;display:block;" muted>
-            <source src="img/kone-demo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <p style="font-size:12px;color:#AEAEAD;text-align:center;margin-top:6px;">Corporate operations & KPI reporting · Power BI</p>`,
+        <div class="pd-body" style="display:flex;flex-direction:column;gap:18px;">
+          <div><img src="img/kone-p-overview.png" alt="Overview" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Overview — revenue and KPI cards coloured against targets, revenue by business line, service calls by region.</div></div>
+          <div><img src="img/kone-p-service-ops.png" alt="Service operations" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Service operations — call mix by region, repair time (MTTR) trend, MTTR by equipment type.</div></div>
+          <div><img src="img/kone-p-contracts.png" alt="Contracts" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Contracts — renewal vs churn, renewal by contract type, contracts by region and country.</div></div>
+          <div><img src="img/kone-p-digital.png" alt="Digital connectivity" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Digital connectivity — share of connected equipment by year and region, uptime by region.</div></div>
+          <div><img src="img/kone-p-revenue.png" alt="Revenue trends" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Revenue trends — business lines over time and revenue by region.</div></div>
+          <div><img src="img/kone-p-regional-detail.png" alt="Regional detail" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Regional Detail (drill-through) — the same KPIs and trends for one region, with a dynamic title.</div></div>
+        </div>`,
       design: `
         <div class="pd-body" style="display:flex;flex-direction:column;gap:16px;">
           <div>
