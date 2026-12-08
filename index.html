@@ -1832,6 +1832,23 @@
         </div>
       </a>
 
+      <!-- More · Procurement — AI vs Power BI -->
+      <a href="#" class="project-card" data-cat="procurement analytics" style="--accent:#C8A15E" onclick="openProject('aibi'); return false;">
+        <div class="project-bg" style="background-image:url('img/cards/aibi.svg')"></div>
+        <div class="project-content pc-v2">
+          <div class="pc-label">Procurement · AI + Power BI</div>
+          <div class="pc-title">AI vs Power BI: Spend Analysis</div>
+          <div class="pc-subtitle">One procurement dataset, two approaches: a ChatGPT analysis checked against a Power BI dashboard, and when to use which</div>
+          <div class="pc-chips">
+            <span class="pc-chip">Power BI</span><span class="pc-chip">DAX</span><span class="pc-chip">ChatGPT</span><span class="pc-chip">Spend analysis</span>
+          </div>
+          <div class="pc-stats">
+            <span>222 POs</span><span>·</span><span>20 vendors</span><span>·</span><span>€171k savings found</span>
+          </div>
+          <span class="pc-arrow">↗</span>
+        </div>
+      </a>
+
       <!-- More · Fabric — cloud BI pipeline -->
       <a href="#" class="project-card" data-cat="engineering analytics" style="--accent:#6E9A94" onclick="openProject('fabric'); return false;">
         <div class="project-bg" style="background-image:url('img/cards/fabric.svg')"></div>
@@ -4034,6 +4051,90 @@
           <div class="pd-stack-group-label">Stack</div>
           <div class="pd-stack">
             <span class="pd-chip">Power BI</span><span class="pd-chip">DAX</span><span class="pd-chip">Star schema</span><span class="pd-chip">Drill-through</span><span class="pd-chip">Python</span><span class="pd-chip">Supplier management</span>
+          </div>
+        </div>`
+    },
+    aibi: {
+      title: 'AI vs Power BI: Procurement Spend Analysis',
+      company: 'Metropolia UAS course case · 222 purchase orders, 20 vendors · ChatGPT + Power BI',
+      period: '2026',
+      tabs: ['Overview', 'Dashboard', 'Analysis', 'Results'],
+      overview: `
+        <div class="pd-body" style="display:flex;flex-direction:column;gap:16px;">
+          <div style="font-size:10px;color:#AEAEAD;background:#F5F5F3;border-radius:4px;padding:6px 10px;">Course case · Procurement Analytics and Technology, Metropolia UAS · course dataset (not published)</div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:4px;">The question</div>
+            <div style="font-size:14px;color:#1E1E1C;line-height:1.5;">Can a general AI chat replace a BI dashboard for procurement spend analysis, or do the two do different jobs? I analysed the <strong>same dataset twice</strong>: 222 purchase orders (Jan 2025 – Mar 2026, ≈ €5.3M, 20 vendors, 13 products).</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">What I did</div>
+            <ul style="font-size:14px;color:#1E1E1C;line-height:1.7;margin:0 0 0 16px;padding:0;">
+              <li><strong>AI route:</strong> exploratory analysis in ChatGPT with a set of prompts; every number checked against the dashboard</li>
+              <li><strong>BI route:</strong> Power Query cleanup, DAX measures (OTD, defect rate, lead time, savings potential vs best price), a 3-page Power BI dashboard</li>
+              <li><strong>Data quality check:</strong> one vendor under 3 different IDs, one ID shared by two vendors, 30 orders without defect status, 4 date outliers</li>
+              <li><strong>Comparison:</strong> speed, reliability, repeatability and audience, and when AI and BI work best together</li>
+            </ul>
+          </div>
+          <img src="img/aibi-p1-overview.png" alt="Spend overview dashboard" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;">
+        </div>`,
+      dashboard: `
+        <div class="pd-body" style="display:flex;flex-direction:column;gap:18px;">
+          <div><img src="img/aibi-p1-overview.png" alt="Spend overview" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Spend Overview: KPIs with context, monthly trend, top vendors, categories, countries and products. Every title states the finding.</div></div>
+          <div><img src="img/aibi-p2-suppliers.png" alt="Supplier performance" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Supplier Performance: OTD vs defects by vendor, lead time ranking. Accent colour only on the supplier that needs action.</div></div>
+          <div><img src="img/aibi-p3-savings.png" alt="Savings opportunities" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Savings Opportunities: savings if each product were bought at its lowest price, by product and by vendor.</div></div>
+        </div>`,
+      analysis: `
+        <div class="pd-body" style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:4px;">The AI route: 4 prompts, every number checked</div>
+            <div style="font-size:14px;color:#1E1E1C;line-height:1.5;">I gave ChatGPT the full file and four prompts: spend overview, savings, supplier performance and data quality. Then I recalculated every figure from the source data.</div>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:13px;color:#1E1E1C;line-height:1.45;">
+            <tr style="text-align:left;color:#AEAEAD;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;"><th style="padding:6px 8px;border-bottom:1px solid #E8E8E4;">Prompt</th><th style="padding:6px 8px;border-bottom:1px solid #E8E8E4;">Got right</th><th style="padding:6px 8px;border-bottom:1px solid #E8E8E4;">Got wrong</th></tr>
+            <tr><td style="padding:8px;border-bottom:1px solid #F0F0EC;"><strong>Spend</strong></td><td style="padding:8px;border-bottom:1px solid #F0F0EC;">All totals, shares and concentration (HHI)</td><td style="padding:8px;border-bottom:1px solid #F0F0EC;">Miscounted rows; missed data issues</td></tr>
+            <tr><td style="padding:8px;border-bottom:1px solid #F0F0EC;"><strong>Savings</strong></td><td style="padding:8px;border-bottom:1px solid #F0F0EC;">€170,960 — exactly the DAX result</td><td style="padding:8px;border-bottom:1px solid #F0F0EC;">Advised the cheapest supplier, with 22% defects</td></tr>
+            <tr><td style="padding:8px;border-bottom:1px solid #F0F0EC;"><strong>Suppliers</strong></td><td style="padding:8px;border-bottom:1px solid #F0F0EC;">KPIs for all 20 vendors; corrected its own advice</td><td style="padding:8px;border-bottom:1px solid #F0F0EC;">Row-count error carried over from prompt 1</td></tr>
+            <tr><td style="padding:8px;"><strong>Data quality</strong></td><td style="padding:8px;">Found every vendor-ID problem</td><td style="padding:8px;">False alarm on on-time delivery: missed the ±2-day tolerance</td></tr>
+          </table>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div><img src="img/aibi-chatgpt-savings.png" alt="ChatGPT savings answer" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Savings: the AI's total matched the dashboard to the euro.</div></div>
+            <div><img src="img/aibi-chatgpt-dataquality.png" alt="ChatGPT data quality answer" class="zoomable" onclick="openLightbox(this.src)" style="width:100%;border-radius:6px;border:1px solid #E8E8E4;"><div style="font-size:11px;color:#AEAEAD;margin-top:4px;">Data quality: right issues, but missing values overstated by 3 in every field.</div></div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">When to use what</div>
+            <table style="width:100%;border-collapse:collapse;font-size:13px;color:#1E1E1C;line-height:1.45;">
+              <tr style="text-align:left;color:#AEAEAD;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;"><th style="padding:6px 8px;border-bottom:1px solid #E8E8E4;">Scenario</th><th style="padding:6px 8px;border-bottom:1px solid #E8E8E4;">Best for</th><th style="padding:6px 8px;border-bottom:1px solid #E8E8E4;">In this case</th></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #F0F0EC;"><strong>AI only</strong></td><td style="padding:8px;border-bottom:1px solid #F0F0EC;">One-off questions, quick exploration, hypotheses</td><td style="padding:8px;border-bottom:1px solid #F0F0EC;">First view of the data in minutes</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #F0F0EC;"><strong>BI only</strong></td><td style="padding:8px;border-bottom:1px solid #F0F0EC;">Regular monitoring, one source of truth, many users</td><td style="padding:8px;border-bottom:1px solid #F0F0EC;">Dashboard with fixed, auditable logic</td></tr>
+              <tr><td style="padding:8px;border-bottom:1px solid #F0F0EC;"><strong>AI helps build BI</strong></td><td style="padding:8px;border-bottom:1px solid #F0F0EC;">DAX, design, checking calculations</td><td style="padding:8px;border-bottom:1px solid #F0F0EC;">Measures, theme and cross-checks</td></tr>
+              <tr><td style="padding:8px;"><strong>AI inside BI</strong></td><td style="padding:8px;">Natural-language questions on a governed model</td><td style="padding:8px;">Next step (Copilot needs paid capacity)</td></tr>
+            </table>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#AEAEAD;text-transform:uppercase;margin-bottom:6px;">What the comparison showed</div>
+            <ul style="font-size:14px;color:#1E1E1C;line-height:1.7;margin:0 0 0 16px;padding:0;">
+              <li><strong>Speed vs repeatability.</strong> ChatGPT gave a full analysis in minutes; the dashboard took hours, but refreshes in seconds and gives the same answer every time.</li>
+              <li><strong>The question shapes the answer.</strong> Asked only about savings, the AI recommended the supplier with 22% defects; asked about price and quality together, it corrected itself.</li>
+              <li><strong>Expertise is still needed.</strong> Knowing what to ask, and spotting a false alarm, takes procurement knowledge, not a better prompt.</li>
+            </ul>
+          </div>
+        </div>`,
+      results: `
+        <div class="pd-kpis">
+          <div class="pd-kpi"><div class="pd-kpi-value">€171k</div><div class="pd-kpi-label">3.2% of spend: savings potential if each product is bought at its lowest price; 77% of it in two products</div></div>
+          <div class="pd-kpi"><div class="pd-kpi-value">60% / 33%</div><div class="pd-kpi-label">Worst on-time delivery (Gamma) and worst defect rate (Optima) → supplier review</div></div>
+          <div class="pd-kpi"><div class="pd-kpi-value">22%</div><div class="pd-kpi-label">Defects at the cheapest hydraulic unit supplier → decide on total cost</div></div>
+        </div>
+        <div class="pd-body">
+          <p><strong>Same product, different price.</strong> The conveyor system costs €35,000 from one vendor and €28,000 from another: €77k of the savings potential sits in this one product.</p>
+          <p><strong>Cheapest is not best value.</strong> Ironclad has the lowest hydraulic unit price (€7,900) and 100% on-time delivery, but 22% of its orders are defective.</p>
+          <p><strong>Concentration risk.</strong> The top 3 vendors hold 43% of spend; Nexus alone holds 20.7% and is the only battery supplier.</p>
+          <p><strong>Master data first.</strong> Duplicate and shared vendor IDs would split or merge vendors in any automated analysis, by AI or BI.</p>
+        </div>
+        <div class="pd-stack-group" style="margin-top:6px;">
+          <div class="pd-stack-group-label">Stack</div>
+          <div class="pd-stack">
+            <span class="pd-chip">Power BI</span><span class="pd-chip">Power Query</span><span class="pd-chip">DAX</span><span class="pd-chip">ChatGPT</span><span class="pd-chip">Spend analysis</span><span class="pd-chip">Supplier KPIs</span>
           </div>
         </div>`
     },
